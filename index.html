@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>주제 찾기 행동강령 — 28제 귀납</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ══ DESIGN: Tactical Field Manual ══
+   고대비 다크 베이스 + 5색 스텝 시스템
+   IBM Plex Mono로 데이터 표현
+   군사 매뉴얼 × 수능 학습지 ═══════ */
+
+:root{
+  --bg0:#0f1117; --bg1:#181c26; --bg2:#1e2330; --bg3:#252b3b;
+  --line:#2e3548; --line2:#3d4560;
+  --txt:#e8eaf0; --txt2:#9ba5bf; --txt3:#5a6480;
+
+  --s1:#3b82f6;  --s1b:#1d4ed8;  --s1l:#dbeafe;  --s1d:#1e3a5f;
+  --s2:#10b981;  --s2b:#059669;  --s2l:#d1fae5;  --s2d:#064e3b;
+  --s3:#f59e0b;  --s3b:#d97706;  --s3l:#fef3c7;  --s3d:#451a03;
+  --s4:#ef4444;  --s4b:#dc2626;  --s4l:#fee2e2;  --s4d:#450a0a;
+  --s5:#a855f7;  --s5b:#9333ea;  --s5l:#f3e8ff;  --s5d:#2e1065;
+
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'Noto Sans KR',sans-serif;
+  --serif:'Noto Serif KR',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg0);color:var(--txt);
+  line-height:1.7;font-size:15px;min-height:100vh}
+
+/* ══ LAYOUT ══ */
+.page{max-width:860px;margin:0 auto;padding:0 16px 80px}
+
+/* ══ COVER ══ */
+.cover{
+  background:linear-gradient(145deg,var(--bg1) 0%,var(--bg2) 100%);
+  border:1px solid var(--line2);border-top:4px solid var(--s1);
+  padding:44px 40px 36px;margin-bottom:2px;
+  position:relative;overflow:hidden;
+}
+.cover::after{
+  content:'ACTION';font-family:var(--mono);font-size:9em;font-weight:700;
+  position:absolute;right:-20px;bottom:-20px;
+  color:rgba(59,130,246,.04);line-height:1;pointer-events:none;letter-spacing:-4px;
+}
+.c-kicker{font-family:var(--mono);font-size:.7em;font-weight:700;
+  letter-spacing:3px;color:var(--s1);text-transform:uppercase;margin-bottom:14px}
+.c-title{font-family:var(--serif);font-size:clamp(1.6em,3.5vw,2.2em);
+  font-weight:700;line-height:1.25;color:#fff;margin-bottom:8px}
+.c-title em{color:var(--s3);font-style:normal}
+.c-sub{font-size:.87em;color:var(--txt2);max-width:500px;line-height:1.7}
+.c-stats{display:flex;gap:20px;margin-top:24px;flex-wrap:wrap}
+.cs{background:var(--bg3);border:1px solid var(--line2);border-radius:8px;
+  padding:10px 16px;text-align:center}
+.cs-n{font-family:var(--mono);font-size:1.5em;font-weight:700;color:var(--s1);line-height:1}
+.cs-l{font-size:.72em;color:var(--txt3);margin-top:3px;font-weight:500}
+
+/* ══ STEP NAV BAR ══ */
+.stepbar{display:flex;background:var(--bg1);border:1px solid var(--line)}
+.sb{flex:1;padding:12px 8px;text-align:center;border-right:1px solid var(--line);
+  font-family:var(--mono);font-size:.7em;font-weight:700;cursor:default}
+.sb:last-child{border-right:none}
+.sb .sn{font-size:1.4em;display:block;margin-bottom:3px}
+.sb .sk{color:var(--txt3)}
+.sb.s1c .sn{color:var(--s1)}.sb.s1c .sk{color:var(--s1)}
+.sb.s2c .sn{color:var(--s2)}.sb.s2c .sk{color:var(--s2)}
+.sb.s3c .sn{color:var(--s3)}.sb.s3c .sk{color:var(--s3)}
+.sb.s4c .sn{color:var(--s4)}.sb.s4c .sk{color:var(--s4)}
+.sb.s5c .sn{color:var(--s5)}.sb.s5c .sk{color:var(--s5)}
+
+/* ══ SECTION BLOCK ══ */
+.sec{background:var(--bg1);border:1px solid var(--line);
+  margin-bottom:2px;overflow:hidden}
+.sec-hd{
+  display:flex;align-items:center;gap:16px;
+  padding:18px 24px 16px;border-bottom:1px solid var(--line);
+}
+.snum{width:40px;height:40px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:1.1em;font-weight:700;color:#fff}
+.stw h2{font-size:1em;font-weight:700;color:#fff;margin-bottom:3px}
+.stw p{font-size:.8em;color:var(--txt2)}
+.sec-bd{padding:22px 24px 26px}
+
+/* ══ COMMAND ITEM ══ */
+.cmd{display:flex;gap:14px;margin-bottom:10px;padding:13px 16px;
+  border-radius:8px;border:1px solid var(--line);background:var(--bg2);
+  align-items:flex-start}
+.cmd-num{
+  min-width:26px;height:26px;border-radius:5px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.75em;font-weight:700;
+  color:#fff;margin-top:1px}
+.cmd-body h4{font-size:.9em;font-weight:700;color:#fff;margin-bottom:5px}
+.cmd-body p{font-size:.83em;color:var(--txt2);line-height:1.75;margin-bottom:4px}
+.cmd-body p:last-child{margin-bottom:0}
+.cmd-body strong{color:var(--txt);font-weight:700}
+.evidence{font-size:.75em;color:var(--txt3);font-family:var(--mono);
+  margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+
+/* ══ 위치 통계 바 ══ */
+.loc-chart{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.lc-row{display:flex;align-items:center;gap:12px}
+.lc-lbl{font-family:var(--mono);font-size:.78em;color:var(--txt2);
+  min-width:80px;text-align:right}
+.lc-bar{flex:1;background:var(--bg3);border-radius:3px;height:20px;overflow:hidden}
+.lc-fill{height:100%;border-radius:3px;display:flex;align-items:center;
+  padding-left:8px;font-family:var(--mono);font-size:.72em;font-weight:700;color:#fff}
+.lc-pct{font-family:var(--mono);font-size:.78em;color:var(--txt3);min-width:40px}
+.lc-nums{font-family:var(--mono);font-size:.7em;color:var(--txt3);min-width:140px}
+
+/* ══ 담화구조 카드 ══ */
+.struct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+@media(max-width:580px){.struct-grid{grid-template-columns:1fr 1fr}}
+.sg{border:1px solid var(--line);border-radius:8px;padding:14px 14px;
+  background:var(--bg2);border-top-width:3px}
+.sg h4{font-size:.82em;font-weight:700;color:#fff;margin-bottom:6px}
+.sg-tag{display:inline-block;font-family:var(--mono);font-size:.7em;
+  font-weight:700;padding:1px 7px;border-radius:3px;margin-right:5px}
+.sg p{font-size:.78em;color:var(--txt2);line-height:1.65}
+.sg .sig{font-family:var(--mono);font-size:.73em;color:var(--txt3);
+  margin-top:7px;border-top:1px solid var(--line);padding-top:6px;line-height:1.6}
+.sg .qq{font-size:.72em;color:var(--txt3);margin-top:4px}
+
+/* ══ 예시 블록 ══ */
+.ex-box{background:var(--bg3);border:1px solid var(--line2);
+  border-radius:8px;padding:14px 18px;margin:12px 0}
+.ex-lbl{font-family:var(--mono);font-size:.68em;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;
+  display:flex;align-items:center;gap:7px}
+.ex-choices{display:flex;flex-direction:column;gap:5px}
+.ec{display:flex;gap:10px;padding:7px 12px;border-radius:6px;
+  font-size:.82em;align-items:flex-start;
+  border:1px solid var(--line);background:var(--bg2)}
+.ec.ok{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4);color:#6ee7b7}
+.ec.no{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.25);color:#fca5a5}
+.ec.maybe{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.25);color:#fde68a}
+.ec-mark{font-family:var(--mono);font-size:.8em;font-weight:700;min-width:16px;flex-shrink:0}
+.ec-ann{font-size:.76em;color:var(--txt3);margin-top:2px}
+
+/* ══ 경고 배너 ══ */
+.alert{display:flex;gap:12px;padding:12px 16px;border-radius:8px;
+  margin:12px 0;font-size:.83em;line-height:1.7;border-left-width:4px;border-left-style:solid}
+.alert p{color:var(--txt2);margin:0}
+.alert p strong{color:var(--txt)}
+.alert.red {background:rgba(239,68,68,.08);border-left-color:var(--s4)}
+.alert.blue{background:rgba(59,130,246,.08);border-left-color:var(--s1)}
+.alert.grn {background:rgba(16,185,129,.08);border-left-color:var(--s2)}
+.alert.ylw {background:rgba(245,158,11,.08);border-left-color:var(--s3)}
+.alert-icon{flex-shrink:0;font-size:1.1em;margin-top:1px}
+
+/* ══ 비교 표 ══ */
+.tbl{width:100%;border-collapse:collapse;font-size:.82em;margin:14px 0}
+.tbl thead tr{background:var(--bg3)}
+.tbl th{padding:9px 12px;text-align:left;font-weight:700;font-size:.8em;
+  color:var(--txt2);border-bottom:2px solid var(--line2);
+  font-family:var(--mono);letter-spacing:.3px}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);
+  color:var(--txt2);vertical-align:top;line-height:1.6}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td strong{color:var(--txt)}
+.tbl .c1{color:var(--s1)}.tbl .c2{color:var(--s2)}
+.tbl .c3{color:var(--s3)}.tbl .c4{color:var(--s4)}.tbl .c5{color:var(--s5)}
+
+/* ══ 오답 패턴 ══ */
+.trap-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+@media(max-width:520px){.trap-grid{grid-template-columns:1fr}}
+.trap{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg2)}
+.trap h5{font-size:.85em;font-weight:700;color:#fff;margin-bottom:6px;
+  display:flex;align-items:center;gap:7px}
+.trap p{font-size:.8em;color:var(--txt2);line-height:1.7;margin-bottom:0}
+.trap .eg{font-family:var(--mono);font-size:.75em;color:var(--txt3);
+  margin-top:7px;border-top:1px solid var(--line);padding-top:6px;line-height:1.65}
+
+/* ══ 주제 공식 ══ */
+.formula{
+  background:var(--bg3);border:1px solid var(--line2);
+  border-radius:10px;padding:18px 22px;margin:14px 0;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.formula-eq{
+  display:flex;align-items:center;gap:10px;font-family:var(--mono);
+  font-size:1.0em;font-weight:700;flex-wrap:wrap;
+}
+.feq-box{background:var(--bg1);border-radius:6px;padding:7px 14px;
+  font-size:.95em;white-space:nowrap}
+.feq-op{color:var(--txt3);font-size:1.1em}
+.formula-desc{flex:1;min-width:200px;font-size:.83em;color:var(--txt2);line-height:1.7}
+
+/* ══ 흐름 파이프라인 ══ */
+.pipeline{
+  display:flex;align-items:center;flex-wrap:wrap;gap:4px;
+  margin:16px 0;background:var(--bg3);border-radius:8px;
+  padding:14px 18px;border:1px solid var(--line)}
+.pipe-step{text-align:center;padding:8px 14px;border-radius:6px;
+  font-size:.8em;font-weight:700;white-space:nowrap}
+.pipe-arrow{color:var(--txt3);font-size:1.1em;flex-shrink:0}
+.pipe-hint{width:100%;font-size:.75em;color:var(--txt3);
+  margin-top:8px;line-height:1.65;font-family:var(--mono)}
+
+/* ══ 최종 요약 카드 ══ */
+.summary{
+  background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 100%);
+  border:1px solid var(--line2);border-top:3px solid var(--s3);
+  border-radius:0;padding:28px 28px;margin-top:2px;
+}
+.sum-title{font-family:var(--mono);font-size:.72em;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--s3);margin-bottom:18px}
+.sum-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media(max-width:500px){.sum-grid{grid-template-columns:repeat(3,1fr)}}
+.sum-card{background:var(--bg3);border:1px solid var(--line);border-radius:8px;
+  padding:14px 10px;text-align:center}
+.sum-n{font-family:var(--mono);font-size:1.7em;font-weight:700;line-height:1;margin-bottom:5px}
+.sum-k{font-size:.73em;font-weight:700;margin-bottom:2px}
+.sum-d{font-size:.7em;color:var(--txt3);line-height:1.5}
+.golden{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);
+  border-radius:8px;padding:16px 20px;margin-top:16px;
+  font-size:.85em;color:var(--txt2);line-height:1.85}
+.golden strong{color:var(--s3)}
+
+/* ══ 각주 ══ */
+.footnote{margin-top:14px;font-size:.74em;color:var(--txt3);
+  font-family:var(--mono);line-height:1.8;
+  border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+  <div class="c-kicker">Field Manual · 28제 귀납 도출 · 실전 행동강령</div>
+  <div class="c-title">주제를 찾는<br><em>5단계 행동강령</em></div>
+  <div class="c-sub">
+    고1 교육청 7개년 주제 추론 28문제를 전수 분석하여
+    귀납적으로 도출한 독해 전략. 지문 앞에 앉는 순간부터
+    선지를 찍는 순간까지 모든 동작을 명령어로 정의한다.
+  </div>
+  <div class="c-stats">
+    <div class="cs"><div class="cs-n">28</div><div class="cs-l">분석 문항</div></div>
+    <div class="cs"><div class="cs-n" style="color:var(--s2)">39%</div><div class="cs-l">첫문장=주제문</div></div>
+    <div class="cs"><div class="cs-n" style="color:var(--s3)">25%</div><div class="cs-l">끝문장=주제문</div></div>
+    <div class="cs"><div class="cs-n" style="color:var(--s4)">11%</div><div class="cs-l">BUT뒤=주제문</div></div>
+    <div class="cs"><div class="cs-n" style="color:var(--s5)">6가지</div><div class="cs-l">담화 구조</div></div>
+  </div>
+</div>
+
+<!-- STEPBAR -->
+<div class="stepbar">
+  <div class="sb s1c"><span class="sn">①</span><span class="sk">첫·끝 스캔</span></div>
+  <div class="sb s2c"><span class="sn">②</span><span class="sk">구조 판별</span></div>
+  <div class="sb s3c"><span class="sn">③</span><span class="sk">핵심어 추출</span></div>
+  <div class="sb s4c"><span class="sn">④</span><span class="sk">주제 조합</span></div>
+  <div class="sb s5c"><span class="sn">⑤</span><span class="sk">오답 소거</span></div>
+</div>
+
+
+<!-- ══════════ STEP 1 ══════════ -->
+<div class="sec">
+  <div class="sec-hd" style="border-left:5px solid var(--s1)">
+    <div class="snum" style="background:var(--s1)">1</div>
+    <div class="stw">
+      <h2>첫 문장과 끝 문장을 먼저 읽어라 — 나머지는 나중이다</h2>
+      <p>주제문 위치 특정이 목표. 28문제 중 64%가 첫문장 또는 끝문장에 주제문이 있다.</p>
+    </div>
+  </div>
+  <div class="sec-bd">
+
+    <!-- 위치 통계 -->
+    <div class="loc-chart">
+      <div class="lc-row">
+        <div class="lc-lbl">첫 문장</div>
+        <div class="lc-bar"><div class="lc-fill" style="width:78%;background:var(--s1)">11문 (39%)</div></div>
+        <div class="lc-nums">문1·4·7·8·11·13·14·19·22·23·25</div>
+      </div>
+      <div class="lc-row">
+        <div class="lc-lbl">끝 문장</div>
+        <div class="lc-bar"><div class="lc-fill" style="width:50%;background:var(--s2)">7문 (25%)</div></div>
+        <div class="lc-nums">문2·6·10·17·20·27·28</div>
+      </div>
+      <div class="lc-row">
+        <div class="lc-lbl">전체 관통</div>
+        <div class="lc-bar"><div class="lc-fill" style="width:42%;background:var(--s3)">6문 (21%)</div></div>
+        <div class="lc-nums">문3·9·18·21·24·26</div>
+      </div>
+      <div class="lc-row">
+        <div class="lc-lbl">BUT 뒤</div>
+        <div class="lc-bar"><div class="lc-fill" style="width:21%;background:var(--s4)">3문 (11%)</div></div>
+        <div class="lc-nums">문5·12·16</div>
+      </div>
+      <div class="lc-row">
+        <div class="lc-lbl">중간</div>
+        <div class="lc-bar"><div class="lc-fill" style="width:7%;background:var(--txt3)">1문</div></div>
+        <div class="lc-nums">문15</div>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-num" style="background:var(--s1)">1-1</div>
+      <div class="cmd-body">
+        <h4>첫 문장 읽고 즉시 판단 — "주장인가, 배경인가?"</h4>
+        <p><strong>주장이면:</strong> 그것이 주제문. 나머지는 근거. → 연역(B) 구조 가능성 높음.<br>
+        판단 기준: 동사가 평가적(vital, useful, important, help, promote)이거나<br>
+        주어가 추상 명사이고 서술이 일반화된 진술이면 주장.</p>
+        <p><strong>배경이면:</strong> 반박(A) 구조 예고. BUT/However를 찾아라. 진짜 주제는 그 뒤에 있다.<br>
+        배경 신호: "Many people think…", "We used to believe…", "It is common that…"</p>
+        <div class="evidence">귀납: 문5 "Many people view sleep as merely down time" → 배경 → BUT research reveals… (주제)</div>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-num" style="background:var(--s1)">1-2</div>
+      <div class="cmd-body">
+        <h4>끝 문장으로 주제를 확인하거나 수정하라</h4>
+        <p>끝 문장이 주제를 <strong>재진술(paraphrase)</strong>하는 경우: 25% (7문제).<br>
+        첫 문장 ≒ 끝 문장의 논지 → 주제 확정.<br>
+        첫 문장(배경) + 끝 문장(결론) → 끝 문장이 주제문.</p>
+        <div class="evidence">귀납: 문10 끝 "curiosity is associated with less defensive reaction" → 주제 재진술 / 문28 끝 "the intrinsic pleasure you get" → 주제</div>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-num" style="background:var(--s1)">1-3</div>
+      <div class="cmd-body">
+        <h4>전체 관통형(21%)은 — 반복 개념이 주제다 (STEP 3으로 직행)</h4>
+        <p>첫·끝 문장에 명확한 주제문이 없고 지문 전체에 같은 개념이 반복되면<br>
+        담화 구조가 과정·기능(F) 또는 대조(D)일 가능성이 높다.<br>
+        이 경우 STEP 3의 반복 핵심어 추출로 직행한다.</p>
+        <div class="evidence">귀납: 문18(나이테), 문26(개 꼬리), 문24(가격전략) — 전체에 주제 개념이 퍼져 있음</div>
+      </div>
+    </div>
+
+    <div class="alert red">
+      <span class="alert-icon">🚫</span>
+      <p><strong>금지:</strong> 지문을 처음부터 끝까지 순서대로 읽는 것. 첫·끝 읽기에 20초, 나머지 독해에 40초. 이 비율을 지켜라.</p>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ STEP 2 ══════════ -->
+<div class="sec">
+  <div class="sec-hd" style="border-left:5px solid var(--s2)">
+    <div class="snum" style="background:var(--s2)">2</div>
+    <div class="stw">
+      <h2>담화 구조를 판별하라 — 6가지 중 하나다</h2>
+      <p>구조를 알면 지문의 어느 부분에 집중해야 하는지 즉시 결정된다.</p>
+    </div>
+  </div>
+  <div class="sec-bd">
+
+    <div class="struct-grid">
+
+      <div class="sg" style="border-top-color:var(--s4)">
+        <h4><span class="sg-tag" style="background:rgba(239,68,68,.15);color:var(--s4)">구조 A</span>반박</h4>
+        <p><strong style="color:#fff">통념 → BUT → 주제</strong><br>
+        신호: but / however / yet / in fact / research shows<br>
+        <strong style="color:var(--txt)">읽기 전략:</strong> BUT 앞은 스키밍, BUT 뒤만 정밀 독해</p>
+        <div class="sig">신호어: "but research reveals" "we now know"<br>"but it's not true of"</div>
+        <div class="qq">문5 · 문12 · 문16 (3문제, 11%)</div>
+      </div>
+
+      <div class="sg" style="border-top-color:var(--s1)">
+        <h4><span class="sg-tag" style="background:rgba(59,130,246,.15);color:var(--s1)">구조 B</span>연역</h4>
+        <p><strong style="color:#fff">주제 → 근거 나열</strong><br>
+        신호: for example / because / in particular / such as<br>
+        <strong style="color:var(--txt)">읽기 전략:</strong> 첫 2문장에서 주제 확정. 나머지는 근거 확인만</p>
+        <div class="sig">첫 문장 = 주제문 (가장 빈번한 패턴)</div>
+        <div class="qq">문4·7·13·14·21·22·25 (7문제, 25%)</div>
+      </div>
+
+      <div class="sg" style="border-top-color:var(--s2)">
+        <h4><span class="sg-tag" style="background:rgba(16,185,129,.15);color:var(--s2)">구조 C</span>귀납</h4>
+        <p><strong style="color:#fff">사례 나열 → 결론(주제)</strong><br>
+        신호: thus / therefore / in all these cases / so<br>
+        <strong style="color:var(--txt)">읽기 전략:</strong> 첫 문장(배경) 확인 후 끝 문장으로 점프</p>
+        <div class="sig">끝 문장 = 주제문 (귀납 결론)</div>
+        <div class="qq">문2·6·10·27·28 (5문제, 18%)</div>
+      </div>
+
+      <div class="sg" style="border-top-color:var(--s3)">
+        <h4><span class="sg-tag" style="background:rgba(245,158,11,.15);color:var(--s3)">구조 D</span>대조</h4>
+        <p><strong style="color:#fff">A 측면 ↔ B 측면 → 양면성이 주제</strong><br>
+        신호: on the other hand / while / in contrast / but<br>
+        <strong style="color:var(--txt)">읽기 전략:</strong> 양면을 포괄하는 상위 개념을 찾아라</p>
+        <div class="sig">정답은 양면을 모두 담은 선지</div>
+        <div class="qq">문3·9·20 (3문제, 11%)</div>
+      </div>
+
+      <div class="sg" style="border-top-color:#8b5cf6">
+        <h4><span class="sg-tag" style="background:rgba(139,92,246,.15);color:#8b5cf6">구조 E</span>열거</h4>
+        <p><strong style="color:#fff">이유·기능 나열 → 총괄 주제</strong><br>
+        신호: first / also / in addition / another / others<br>
+        <strong style="color:var(--txt)">읽기 전략:</strong> 열거 항목들의 공통 상위 범주가 주제</p>
+        <div class="sig">나열된 항목들 = 정답의 근거, 항목 자체 = 오답</div>
+        <div class="qq">문11·19·23 (3문제, 11%)</div>
+      </div>
+
+      <div class="sg" style="border-top-color:#06b6d4">
+        <h4><span class="sg-tag" style="background:rgba(6,182,212,.15);color:#06b6d4">구조 F</span>과정·기능</h4>
+        <p><strong style="color:#fff">현상 → 원리·메커니즘·역할 설명</strong><br>
+        신호: it works like this / because / which means / so that<br>
+        <strong style="color:var(--txt)">읽기 전략:</strong> "X의 Y 역할/기능/효과"로 주제를 정의</p>
+        <div class="sig">메커니즘 세부 = 예시. 전체 = 주제</div>
+        <div class="qq">문1·8·17·18·24·26 (6문제, 21%)</div>
+      </div>
+
+    </div>
+
+    <div class="alert blue">
+      <span class="alert-icon">💡</span>
+      <p><strong>실전 팁:</strong> 구조 판별은 5초 안에 끝내야 한다. 첫 문장 확인 → 구조 분류 → 읽을 위치 결정. 이 세 동작이 자동화되면 지문 독해 시간이 절반으로 줄어든다.</p>
+    </div>
+
+    <div class="tbl">
+      <thead>
+        <tr><th>구조</th><th>주제문 위치</th><th>읽어야 할 곳</th><th>주의 오답</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="c4"><strong>A 반박</strong></td><td>BUT 직후</td><td>BUT 앞은 스키밍</td><td>통념(배경)을 주제로 착각</td></tr>
+        <tr><td class="c1"><strong>B 연역</strong></td><td>첫 1~2문장</td><td>첫 문장 집중, 나머지 확인</td><td>세부 근거를 주제로 오인</td></tr>
+        <tr><td class="c2"><strong>C 귀납</strong></td><td>끝 문장</td><td>끝 문장 직독, 사례는 스키밍</td><td>사례를 주제로 일반화 오류</td></tr>
+        <tr><td class="c3"><strong>D 대조</strong></td><td>전체 관통</td><td>대조 양면 모두 파악</td><td>한 면만 다루는 선지 선택</td></tr>
+        <tr><td style="color:#8b5cf6"><strong>E 열거</strong></td><td>첫문장 또는 끝</td><td>열거 항목의 공통 범주 추출</td><td>열거 항목 자체를 주제로</td></tr>
+        <tr><td style="color:#06b6d4"><strong>F 과정기능</strong></td><td>첫 또는 끝</td><td>X의 Y 역할 = 주제</td><td>메커니즘 세부를 주제로</td></tr>
+      </tbody>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ STEP 3 ══════════ -->
+<div class="sec">
+  <div class="sec-hd" style="border-left:5px solid var(--s3)">
+    <div class="snum" style="background:var(--s3);color:#000">3</div>
+    <div class="stw">
+      <h2>2회 이상 반복되는 명사(구)를 화제어로 확정하라</h2>
+      <p>정답 선지의 핵심 명사는 100% 지문에서 2회 이상 등장한다 — 28문제 전수 검증.</p>
+    </div>
+  </div>
+  <div class="sec-bd">
+
+    <div class="cmd">
+      <div class="cmd-num" style="background:var(--s3);color:#000">3-1</div>
+      <div class="cmd-body">
+        <h4>읽으며 반복 명사에 동그라미, 3개 이상이면 화제어 확정</h4>
+        <p>정확히 같은 단어가 아니어도 된다. <strong>유의어 변형</strong>을 추적하라.</p>
+        <div class="tbl">
+          <thead><tr><th>지문의 반복 어휘</th><th>→ 화제어</th><th>문항</th></tr></thead>
+          <tbody>
+            <tr><td>belonging → belongingness → social bonds → relationships</td><td class="c1"><strong>소속/사회적 유대</strong></td><td>문7, 문22</td></tr>
+            <tr><td>melting ice → glaciers melt → seas rise → rising seas</td><td class="c4"><strong>빙하 소실·해수면</strong></td><td>문8</td></tr>
+            <tr><td>oral health → mouth → teeth and gums → microorganisms</td><td class="c2"><strong>구강 건강</strong></td><td>문4</td></tr>
+            <tr><td>curiosity → curious → less defensive → positive reframes</td><td class="c3"><strong>호기심의 효과</strong></td><td>문10</td></tr>
+            <tr><td>play → playing → games → activities</td><td style="color:#8b5cf6"><strong>놀이의 기능</strong></td><td>문15</td></tr>
+            <tr><td>brain → neurons → neural pathways → circuits</td><td style="color:#06b6d4"><strong>뇌 가소성</strong></td><td>문12</td></tr>
+          </tbody>
+        </div>
+        <div class="evidence">법칙: 단 한 번만 등장하는 단어는 예시이거나 오답 함정이다.</div>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-num" style="background:var(--s3);color:#000">3-2</div>
+      <div class="cmd-body">
+        <h4>화제어에 대해 필자가 반복하는 서술어가 논지 방향이다</h4>
+        <p>화제어만으로는 주제가 완성되지 않는다.<br>
+        필자가 그 화제어에 대해 <strong>일관되게 하는 말</strong>이 논지 방향이다.</p>
+        <div class="tbl">
+          <thead><tr><th>화제어</th><th>반복 서술어</th><th>→ 논지 방향</th></tr></thead>
+          <tbody>
+            <tr><td>sleep</td><td>vital / help maintain / enable</td><td class="c2">긍정 기능</td></tr>
+            <tr><td>belonging</td><td>useful / promote / favor</td><td class="c2">진화적 유용성</td></tr>
+            <tr><td>fast fashion</td><td>cost / hurt / pollute / pile up</td><td class="c4">부정적 문제</td></tr>
+            <tr><td>cultural diversity</td><td>advantage BUT also lower / discriminate</td><td class="c3">양면성</td></tr>
+            <tr><td>touch</td><td>important aspect / like / prefer</td><td class="c1">소비 영향력</td></tr>
+          </tbody>
+        </div>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-num" style="background:var(--s3);color:#000">3-3</div>
+      <div class="cmd-body">
+        <h4>화제어 후보가 2개면 — 더 자주 반복된 쪽, 더 추상적인 쪽이 화제어다</h4>
+        <p>문3(문화다양성): "productivity"도 반복되지만 "cultural diversity"가 더 많이 반복되고 더 포괄적.<br>
+        문11(채식): "health", "animal rights", "environment" 세 개가 등장하지만<br>
+        이를 모두 포괄하는 "reasons for choosing vegetarianism"이 주제.</p>
+        <div class="evidence">원칙: 주제는 지문 전체를 설명할 수 있어야 한다. 일부만 설명하면 세부 사항이다.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ STEP 4 ══════════ -->
+<div class="sec">
+  <div class="sec-hd" style="border-left:5px solid var(--s4)">
+    <div class="snum" style="background:var(--s4)">4</div>
+    <div class="stw">
+      <h2>선지 보기 전에 주제 공식으로 정답 후보를 만들어라</h2>
+      <p>내 답을 먼저 만들고 선지를 본다. 선지를 먼저 보면 오답에 끌려다닌다.</p>
+    </div>
+  </div>
+  <div class="sec-bd">
+
+    <div class="formula">
+      <div class="formula-eq">
+        <div class="feq-box" style="color:var(--s1)">화제어</div>
+        <div class="feq-op">+</div>
+        <div class="feq-box" style="color:var(--s2)">논지 방향 명사구</div>
+        <div class="feq-op">=</div>
+        <div class="feq-box" style="color:var(--s3);font-size:1.05em">정답 선지</div>
+      </div>
+      <div class="formula-desc">수능 주제 정답 선지는 예외 없이 <strong>명사구</strong>다. 동사가 들어가지 않는다. 공식은 두 부분으로만 구성된다.</div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-num" style="background:var(--s4)">4-1</div>
+      <div class="cmd-body">
+        <h4>논지 방향 8가지 패턴 — 이 중 하나로 조합하라</h4>
+        <div class="tbl">
+          <thead><tr><th>논지 유형</th><th>명사구 패턴</th><th>28제 실제 정답 예</th></tr></thead>
+          <tbody>
+            <tr><td><strong>역할·기능</strong></td><td>role of A in B<br>function of A</td><td>role of a dog's tail in keeping balance (문26)</td></tr>
+            <tr><td><strong>중요성</strong></td><td>importance of A<br>significance of A</td><td>importance of oral health and its impact (문4)</td></tr>
+            <tr><td><strong>원인·요인</strong></td><td>factors that V<br>causes of A</td><td>factors that caused tourism expansion (문1)</td></tr>
+            <tr><td><strong>효과·영향</strong></td><td>impact of A on B<br>effect of A</td><td>impact of melting ice on the length of a day (문8)</td></tr>
+            <tr><td><strong>방법·과정</strong></td><td>how A V<br>ways to V</td><td>how children build mathematical understanding (문6)</td></tr>
+            <tr><td><strong>이유</strong></td><td>reasons why<br>why A V</td><td>reasons why young people go for vegetarian diets (문11)</td></tr>
+            <tr><td><strong>대비</strong></td><td>contrastive aspects of<br>both A and B of</td><td>contrastive aspects of cultural diversity (문3)</td></tr>
+            <tr><td><strong>가능성</strong></td><td>possibility of V-ing<br>potential of A</td><td>possibility of forming brain habits for well-being (문12)</td></tr>
+          </tbody>
+        </div>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-num" style="background:var(--s4)">4-2</div>
+      <div class="cmd-body">
+        <h4>논지 방향의 긍·부정을 반드시 기억하라</h4>
+        <p>공식에서 가장 자주 틀리는 부분이다.<br>
+        <strong>지문이 긍정이면 정답도 긍정. 지문이 문제점을 나열하면 정답에 "problems/side effects/dangers".</strong></p>
+        <div class="ex-box">
+          <div class="ex-lbl" style="color:var(--s3)">📌 문16 — 재생에너지 지문</div>
+          <div class="ex-choices">
+            <div class="ec ok"><span class="ec-mark">① ✓</span><span>environmental <strong>side effects</strong> of using renewable energy sources<div class="ec-ann">지문: "comes with its own consequences" / "negative impacts" → 부정 방향 정확히 포착</div></span></div>
+            <div class="ec no"><span class="ec-mark">② ✗</span><span>practical <strong>methods to meet</strong> increasing demand for electricity<div class="ec-ann">방향 역전. 지문은 해결책이 아닌 문제점을 다룸</div></span></div>
+            <div class="ec no"><span class="ec-mark">④ ✗</span><span>numerous ways <strong>to obtain</strong> renewable sources<div class="ec-ann">방향 역전 + 소재 외부. 지문에 없는 내용</div></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert grn">
+      <span class="alert-icon">✅</span>
+      <p><strong>확인 절차:</strong> 내가 만든 정답 후보 문장을 다시 읽고 — "이 문장이 지문 전체의 내용을 한 줄로 요약하는가?" YES면 선지 탐색 시작. NO면 화제어 또는 논지 방향을 다시 확인.</p>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ STEP 5 ══════════ -->
+<div class="sec">
+  <div class="sec-hd" style="border-left:5px solid var(--s5)">
+    <div class="snum" style="background:var(--s5)">5</div>
+    <div class="stw">
+      <h2>4가지 오답 패턴으로 소거하고 확정하라</h2>
+      <p>28문제 오답지를 전수 분류한 결과. 모든 오답지는 이 4가지 중 하나다.</p>
+    </div>
+  </div>
+  <div class="sec-bd">
+
+    <div class="trap-grid">
+      <div class="trap" style="border-top:3px solid var(--s4)">
+        <h5><span style="font-size:1.1em">🎯</span> 패턴 ① 지엽 일반화</h5>
+        <p>지문의 <strong>예시·사례</strong>를 전체 주제인 것처럼 표현. 지문에 등장한 단어가 포함되어 있어 매력적이지만 일부만 설명.</p>
+        <div class="eg">문8: "principles of planets maintaining their shapes"<br>→ 지구 형태 변화는 예시, 주제는 하루 길이</div>
+        <div class="eg">문6: "why fingers are used in counting"<br>→ 지문에 없는 세부화 오답</div>
+      </div>
+      <div class="trap" style="border-top:3px solid var(--s4)">
+        <h5><span style="font-size:1.1em">↔</span> 패턴 ② 방향 역전</h5>
+        <p>정답과 <strong>화제어는 같지만 방향(긍·부정, 원인·결과)이 반대</strong>인 선지. 지문을 끝까지 읽지 않았을 때 걸린다.</p>
+        <div class="eg">문10: "importance of defensive reactions in a tough situation"<br>→ 지문은 호기심의 긍정 효과. 방향 정반대.</div>
+        <div class="eg">문16: "practical methods to meet demand for electricity"<br>→ 지문 논지와 반대 방향</div>
+      </div>
+      <div class="trap" style="border-top:3px solid var(--s3)">
+        <h5><span style="font-size:1.1em">🔍</span> 패턴 ③ 범위 협소</h5>
+        <p>정답보다 <strong>좁은 범위</strong>만 다루는 선지. 지문 내용과 틀리지 않지만 전체를 아우르지 못함.</p>
+        <div class="eg">문15: "contrasts between human and animal play"<br>→ 지문의 도입부만 포착. 핵심은 아동 발달 전반</div>
+        <div class="eg">문7: "ways to avoid competition among social groups"<br>→ 소속욕구의 한 측면만</div>
+      </div>
+      <div class="trap" style="border-top:3px solid var(--s3)">
+        <h5><span style="font-size:1.1em">🚪</span> 패턴 ④ 소재 외부</h5>
+        <p>지문에 <strong>전혀 등장하지 않는 개념</strong>을 포함한 선지. 지식으로 즉시 소거. 단, 모르는 단어가 있으면 착각 가능.</p>
+        <div class="eg">문8: "implications of melting ice on marine biodiversity"<br>→ "biodiversity" 지문에 없음 → 즉시 소거</div>
+        <div class="eg">문4: "the relationship between oral health and emotional well-being"<br>→ "emotional" 지문에 없음</div>
+      </div>
+    </div>
+
+    <div class="cmd" style="margin-top:16px">
+      <div class="cmd-num" style="background:var(--s5)">5-1</div>
+      <div class="cmd-body">
+        <h4>소거 순서 — 빠른 것부터</h4>
+        <div class="pipeline">
+          <div class="pipe-step" style="background:rgba(239,68,68,.15);color:var(--s4)">④ 소재 외부<br><small>5초</small></div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step" style="background:rgba(239,68,68,.12);color:var(--s4)">② 방향 역전<br><small>5초</small></div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step" style="background:rgba(245,158,11,.12);color:var(--s3)">③ 범위 협소<br><small>5초</small></div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step" style="background:rgba(245,158,11,.10);color:var(--s3)">① 지엽 일반화<br><small>5초</small></div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step" style="background:rgba(16,185,129,.15);color:var(--s2)">✓ 확정<br><small>5초</small></div>
+          <div class="pipe-hint">소재 외부(④)는 지문 없이도 즉시 소거. 방향 역전(②)은 논지 방향 확인만으로 소거.<br>범위 협소(③)와 지엽 일반화(①)는 STEP 3~4를 정확히 했다면 자동 소거.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-num" style="background:var(--s5)">5-2</div>
+      <div class="cmd-body">
+        <h4>두 선지가 남으면 — 더 포괄적인 쪽이 정답이다</h4>
+        <p>주제는 항상 지문 전체를 설명해야 한다. 두 후보 중 지문 일부만 설명하는 쪽이 오답.</p>
+        <p>단 예외: <strong>지나치게 추상화되어 어떤 지문에도 적용 가능한 선지</strong>는 오답. 지문 고유의 화제어가 포함되어야 한다.<br>
+        "importance of changes in society" → 어떤 지문에도 해당 가능 → 오답 가능성 높음.</p>
+      </div>
+    </div>
+
+    <div class="alert ylw">
+      <span class="alert-icon">⚠</span>
+      <p><strong>함정 주의 — 문5(2022년 3월 서울):</strong> 선지가 한국어. 영어 화제어를 억지로 번역하려 하지 말고, 각 선지의 <strong>논지 방향</strong>만 확인하라. 수면 지문 → 긍정 기능 → ①만 긍정+올바른 범위. ②~⑤는 방향 역전 또는 소재 외부.</p>
+    </div>
+
+    <div class="ex-box">
+      <div class="ex-lbl" style="color:var(--s5)">🔍 종합 적용 — 문항 12 (뇌 습관 형성)</div>
+      <p style="font-size:.83em;color:var(--txt2);margin-bottom:10px">
+        구조: <strong style="color:var(--s4)">반박(A)</strong> — "We used to think the brain never changed" (통념) → BUT "we now know" (반박) → 주제문<br>
+        화제어: <strong style="color:var(--s3)">brain / practice / well-being</strong> (반복 확인)<br>
+        논지 방향: <strong style="color:var(--s2)">긍정 — 뇌 습관 형성 가능성</strong>
+      </p>
+      <div class="ex-choices">
+        <div class="ec ok"><span class="ec-mark">① ✓</span><span>possibility of forming brain habits for well-being<div class="ec-ann">화제어(brain, habits, well-being) + 논지방향(긍정·가능성) 완벽 포착</div></span></div>
+        <div class="ec no"><span class="ec-mark">②</span><span>role of brain circuits in improving <strong>body movements</strong><div class="ec-ann">패턴④ 소재 외부 — "body movements" 지문에 없음</div></span></div>
+        <div class="ec no"><span class="ec-mark">③</span><span>importance of practice in playing <strong>musical instruments</strong><div class="ec-ann">패턴④ 소재 외부 — 첼로는 비유적 예시일 뿐, 악기 연주가 주제 아님</div></span></div>
+        <div class="ec no"><span class="ec-mark">④</span><span>effect of <strong>taking a break</strong> on enhancing memory capacity<div class="ec-ann">패턴④ 소재 외부 — "break" 지문에 없음</div></span></div>
+        <div class="ec no"><span class="ec-mark">⑤</span><span>difficulty of <strong>discovering how neurons</strong> work<div class="ec-ann">패턴② 방향 역전 — 지문은 긍정(가능하다). ⑤는 부정(어렵다)</div></span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ FINAL SUMMARY ══════════ -->
+<div class="summary">
+  <div class="sum-title">// 5단계 행동강령 — 핵심 요약</div>
+  <div class="sum-grid">
+    <div class="sum-card">
+      <div class="sum-n" style="color:var(--s1)">①</div>
+      <div class="sum-k" style="color:var(--s1)">첫·끝 스캔</div>
+      <div class="sum-d">주제문 위치<br>확정 (20초)<br>첫39%·끝25%</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-n" style="color:var(--s2)">②</div>
+      <div class="sum-k" style="color:var(--s2)">구조 판별</div>
+      <div class="sum-d">A~F 6구조 중<br>하나 분류<br>(5초)</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-n" style="color:var(--s3)">③</div>
+      <div class="sum-k" style="color:var(--s3)">핵심어 추출</div>
+      <div class="sum-d">2회+ 반복<br>명사 = 화제어<br>서술어 = 논지</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-n" style="color:var(--s4)">④</div>
+      <div class="sum-k" style="color:var(--s4)">주제 조합</div>
+      <div class="sum-d">화제어 +<br>논지방향<br>8패턴 조합</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-n" style="color:var(--s5)">⑤</div>
+      <div class="sum-k" style="color:var(--s5)">4패턴 소거</div>
+      <div class="sum-d">외부→역전<br>→협소→지엽<br>순서 소거</div>
+    </div>
+  </div>
+
+  <div class="golden">
+    <strong>황금률 3가지:</strong><br>
+    1. <strong>선지를 먼저 보지 않는다.</strong> 반드시 내 주제 문장을 만든 후 선지를 본다.<br>
+    2. <strong>한 번만 등장하는 단어는 예시이거나 오답 함정이다.</strong> 화제어는 반드시 2회 이상 반복된다.<br>
+    3. <strong>주제는 지문 전체를 설명해야 한다.</strong> 일부만 설명하면 오답. 지나치게 추상적이어도 오답.
+  </div>
+</div>
+
+<div class="footnote">
+  귀납 출처: 2017–2023 교육청 학력평가 고1 주제 추론 28문제 전수 분석 |
+  담화 구조: A반박(11%)·B연역(25%)·C귀납(18%)·D대조(11%)·E열거(11%)·F과정기능(21%) |
+  주제문 위치: 첫문장(39%)·끝문장(25%)·전체관통(21%)·BUT뒤(11%)·중간(4%)
+</div>
+
+</div><!-- /page -->
+</body>
+</html>
